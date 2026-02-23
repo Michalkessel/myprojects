@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔤 Letter Sounds for Kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(160deg, #c9f0ff 0%, #fde8f5 50%, #d4f8e8 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 20px 14px 50px;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 0 28px;
+    }
+    header h1 {
+      font-size: clamp(2em, 6vw, 3.6em);
+      font-weight: 900;
+      color: #4a2475;
+      text-shadow: 3px 3px 0 rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+    header p {
+      color: #6b4aa0;
+      font-size: clamp(1em, 3vw, 1.3em);
+      font-weight: 700;
+    }
+
+    .section-header {
+      text-align: center;
+      margin: 32px 0 18px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.4em, 4vw, 2em);
+      font-weight: 900;
+      color: #4a2475;
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+      margin-bottom: 5px;
+    }
+    .section-header p {
+      color: #6b4aa0;
+      font-size: 1em;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 13px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Card base ── */
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 16px 10px 13px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.11), 0 2px 4px rgba(0,0,0,0.07);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+      position: relative;
+      border: 3px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.16), 0 4px 8px rgba(0,0,0,0.09);
+    }
+    .card:active { transform: scale(0.96); }
+    .card.pop { animation: cardPop 0.38s cubic-bezier(0.36,0.07,0.19,0.97) both; }
+    @keyframes cardPop {
+      0%   { transform: scale(1); }
+      25%  { transform: scale(1.14); }
+      55%  { transform: scale(0.94); }
+      80%  { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .speaker-icon {
+      position: absolute;
+      top: 7px; right: 9px;
+      font-size: 0.85em;
+      opacity: 0.25;
+      transition: opacity 0.2s;
+    }
+    .card:hover .speaker-icon { opacity: 0.55; }
+
+    .letter-upper {
+      font-size: clamp(2.2em, 4.5vw, 3em);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .letter-lower {
+      font-size: clamp(1.6em, 3.5vw, 2.2em);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+      opacity: 0.6;
+    }
+    .card-emoji {
+      display: block;
+      font-size: 1.9em;
+      line-height: 1;
+      min-height: 1.9em;
+      margin-bottom: 3px;
+    }
+    .card-word {
+      font-size: 0.72em;
+      font-weight: 700;
+      color: #aaa;
+      min-height: 1.1em;
+      margin-bottom: 8px;
+    }
+
+    /* ── Sound tabs ── */
+    .sound-tabs {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .sound-tab {
+      padding: 3px 8px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.6em;
+      font-weight: 900;
+      cursor: pointer;
+      color: #fff;
+      transition: all 0.15s;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      opacity: 0.72;
+    }
+    .sound-tab:hover { opacity: 0.9; transform: scale(1.1); }
+    .sound-tab.selected {
+      opacity: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      transform: scale(1.1);
+    }
+
+    /* Combo cards (digraphs) */
+    .card-combo .letter-upper { font-size: clamp(1.7em, 3.8vw, 2.5em); }
+    .card-combo .letter-lower { font-size: clamp(1.2em, 2.8vw, 1.7em); }
+
+    /* ── Color themes (10 palettes) ── */
+    /* t0 – coral red */
+    .t0 .letter-upper,.t0 .letter-lower{color:#e84040}
+    .t0 .sound-tab{background:#e84040}
+    /* t1 – orange */
+    .t1 .letter-upper,.t1 .letter-lower{color:#e67e22}
+    .t1 .sound-tab{background:#e67e22}
+    /* t2 – amber */
+    .t2 .letter-upper,.t2 .letter-lower{color:#b8860b}
+    .t2 .sound-tab{background:#c8970d}
+    /* t3 – green */
+    .t3 .letter-upper,.t3 .letter-lower{color:#1aaa70}
+    .t3 .sound-tab{background:#1aaa70}
+    /* t4 – teal */
+    .t4 .letter-upper,.t4 .letter-lower{color:#0097a7}
+    .t4 .sound-tab{background:#0097a7}
+    /* t5 – blue */
+    .t5 .letter-upper,.t5 .letter-lower{color:#2070cc}
+    .t5 .sound-tab{background:#2070cc}
+    /* t6 – purple */
+    .t6 .letter-upper,.t6 .letter-lower{color:#7c3aed}
+    .t6 .sound-tab{background:#7c3aed}
+    /* t7 – pink */
+    .t7 .letter-upper,.t7 .letter-lower{color:#d5198a}
+    .t7 .sound-tab{background:#d5198a}
+    /* t8 – indigo */
+    .t8 .letter-upper,.t8 .letter-lower{color:#4a4ac8}
+    .t8 .sound-tab{background:#4a4ac8}
+    /* t9 – forest */
+    .t9 .letter-upper,.t9 .letter-lower{color:#2d7d46}
+    .t9 .sound-tab{background:#2d7d46}
+
+    /* Divider */
+    .divider {
+      max-width: 1100px;
+      margin: 36px auto 0;
+      border: none;
+      border-top: 3px dashed rgba(106,74,160,0.2);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      color: #7b5ea7;
+      font-weight: 700;
+      font-size: 0.95em;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔤 Letter Sounds</h1>
+  <p>Click any letter to hear its sound! 🔊</p>
+</header>
+
+<div class="section-header">
+  <h2>The Alphabet A – Z</h2>
+  <p>Big (capital) and small (lowercase) letters · tap colored buttons to switch sounds</p>
+</div>
+<div class="grid" id="alpha-grid"></div>
+
+<hr class="divider" />
+
+<div class="section-header">
+  <h2>🎯 Letter Pairs &amp; Combinations</h2>
+  <p>When letters team up, they can make brand-new sounds!</p>
+</div>
+<div class="grid" id="combo-grid"></div>
+
+<footer>
+  🌟 Tap a card to hear the sound · Tap colored buttons to explore different sounds for the same letters
+</footer>
+
+<script>
+/* ─────────────────────────────────────────────────
+   DATA
+   Each entry: { letter, sounds: [{ label, say, emoji, word }] }
+   "say"   → text spoken aloud (phonetic phrase + example word)
+   "label" → tab button text (only shown when >1 sound)
+───────────────────────────────────────────────── */
+const alphabetData = [
+  { letter:'A', sounds:[
+    { label:'short', say:'at, apple',       emoji:'🍎', word:'apple'  },  // "at" has clear /æ/
+    { label:'long',  say:'age, ape',        emoji:'🦍', word:'ape'    },  // both have /eɪ/
+  ]},
+  { letter:'B', sounds:[
+    { label:'', say:'bat, ball',            emoji:'⚽', word:'ball'   },  // two /b/ words
+  ]},
+  { letter:'C', sounds:[
+    { label:'hard', say:'cap, cat',         emoji:'🐱', word:'cat'    },  // two /k/ words
+    { label:'soft', say:'cent, city',       emoji:'🏙️', word:'city'   },  // two /s/ words
+  ]},
+  { letter:'D', sounds:[
+    { label:'', say:'dig, dog',             emoji:'🐶', word:'dog'    },  // two /d/ words
+  ]},
+  { letter:'E', sounds:[
+    { label:'short', say:'eh, egg',         emoji:'🥚', word:'egg'    },  // /ɛ/ + word
+    { label:'long',  say:'ee, eagle',       emoji:'🦅', word:'eagle'  },  // /iː/ + word
+  ]},
+  { letter:'F', sounds:[
+    { label:'', say:'fun, fish',            emoji:'🐟', word:'fish'   },  // two /f/ words
+  ]},
+  { letter:'G', sounds:[
+    { label:'hard', say:'get, go',          emoji:'🚦', word:'go'     },  // two hard-G words
+    { label:'soft', say:'gel, gem',         emoji:'💎', word:'gem'    },  // two soft-G /dʒ/ words
+  ]},
+  { letter:'H', sounds:[
+    { label:'', say:'hop, hat',             emoji:'🎩', word:'hat'    },  // two /h/ words
+  ]},
+  { letter:'I', sounds:[
+    { label:'short', say:'it, igloo',       emoji:'🏠', word:'igloo'  },  // "it" has /ɪ/
+    { label:'long',  say:'eye, ice',        emoji:'🧊', word:'ice'    },  // /aɪ/ + word
+  ]},
+  { letter:'J', sounds:[
+    { label:'', say:'jet, jump',            emoji:'🤸', word:'jump'   },  // two /dʒ/ words
+  ]},
+  { letter:'K', sounds:[
+    { label:'', say:'kit, kite',            emoji:'🪁', word:'kite'   },  // two /k/ words
+  ]},
+  { letter:'L', sounds:[
+    { label:'', say:'lap, lion',            emoji:'🦁', word:'lion'   },  // two /l/ words
+  ]},
+  { letter:'M', sounds:[
+    { label:'', say:'moo, moon',            emoji:'🌙', word:'moon'   },  // two /m/ words (moo = cow sound)
+  ]},
+  { letter:'N', sounds:[
+    { label:'', say:'nap, nose',            emoji:'👃', word:'nose'   },  // two /n/ words
+  ]},
+  { letter:'O', sounds:[
+    { label:'short', say:'odd, octopus',    emoji:'🐙', word:'octopus' }, // both have /ɑ/
+    { label:'long',  say:'oh, open',        emoji:'🚪', word:'open'    }, // /oʊ/ + word
+  ]},
+  { letter:'P', sounds:[
+    { label:'', say:'pet, penguin',         emoji:'🐧', word:'penguin' }, // two /p/ words
+  ]},
+  { letter:'Q', sounds:[
+    { label:'', say:'quick, queen',         emoji:'👑', word:'queen'   }, // two /kw/ words
+  ]},
+  { letter:'R', sounds:[
+    { label:'', say:'red, rainbow',         emoji:'🌈', word:'rainbow' }, // two /r/ words
+  ]},
+  { letter:'S', sounds:[
+    { label:'soft', say:'sit, sun',         emoji:'☀️', word:'sun'    }, // two /s/ words
+    { label:'hard', say:'is, rose',         emoji:'🌹', word:'rose'   }, // two /z/-sound words
+  ]},
+  { letter:'T', sounds:[
+    { label:'', say:'tap, tiger',           emoji:'🐯', word:'tiger'  },  // two /t/ words
+  ]},
+  { letter:'U', sounds:[
+    { label:'short', say:'uh, umbrella',    emoji:'☂️', word:'umbrella' }, // /ʌ/ + word
+    { label:'long',  say:'you, unicorn',    emoji:'🦄', word:'unicorn'  }, // /juː/ + word
+  ]},
+  { letter:'V', sounds:[
+    { label:'', say:'van, violin',          emoji:'🎻', word:'violin'  }, // two /v/ words
+  ]},
+  { letter:'W', sounds:[
+    { label:'', say:'wet, water',           emoji:'💧', word:'water'   }, // two /w/ words
+  ]},
+  { letter:'X', sounds:[
+    { label:'ks', say:'box, fox',           emoji:'🦊', word:'fox'       }, // both end with /ks/
+    { label:'z',  say:'xylophone',          emoji:'🎵', word:'xylophone' }, // starts with /z/
+  ]},
+  { letter:'Y', sounds:[
+    { label:'y',  say:'yet, yes',           emoji:'✅', word:'yes'    }, // two consonant-Y words
+    { label:'i',  say:'eye, fly',           emoji:'✈️', word:'fly'   }, // /aɪ/ + word
+    { label:'ee', say:'ee, funny',          emoji:'😄', word:'funny'  }, // /iː/ + word
+  ]},
+  { letter:'Z', sounds:[
+    { label:'', say:'zoo, zebra',           emoji:'🦓', word:'zebra'  }, // two /z/ words
+  ]},
+];
+
+const comboData = [
+  /* ── Consonant digraphs ── */
+  { letters:'CH', sounds:[
+    { label:'ch',  say:'chuh, chair',   emoji:'🪑', word:'chair'  },
+    { label:'k',   say:'kuh, school',   emoji:'🏫', word:'school' },
+    { label:'sh',  say:'shh, chef',     emoji:'👨‍🍳', word:'chef'  },
+  ]},
+  { letters:'SH', sounds:[
+    { label:'sh', say:'shh, ship',      emoji:'🚢', word:'ship'  },
+  ]},
+  { letters:'TH', sounds:[
+    { label:'think', say:'think',       emoji:'💭', word:'think' },
+    { label:'this',  say:'this',        emoji:'👆', word:'this'  },
+  ]},
+  { letters:'WH', sounds:[
+    { label:'w',  say:'when',           emoji:'⏰', word:'when' },
+    { label:'h',  say:'who',            emoji:'🦉', word:'who'  },
+  ]},
+  { letters:'PH', sounds:[
+    { label:'f',  say:'fuh, phone',     emoji:'📱', word:'phone' },
+  ]},
+  { letters:'GH', sounds:[
+    { label:'f',  say:'fuh, laugh',     emoji:'😂', word:'laugh' },
+    { label:'g',  say:'guh, ghost',     emoji:'👻', word:'ghost' },
+    { label:'silent', say:'night',      emoji:'🌌', word:'night' },
+  ]},
+  { letters:'NG', sounds:[
+    { label:'ng', say:'sing',           emoji:'🎤', word:'sing'  },
+  ]},
+  { letters:'CK', sounds:[
+    { label:'k',  say:'kuh, duck',      emoji:'🦆', word:'duck'  },
+  ]},
+  { letters:'QU', sounds:[
+    { label:'kw', say:'kwuh, queen',    emoji:'👑', word:'queen' },
+  ]},
+
+  /* ── Vowel pairs ── */
+  { letters:'OO', sounds:[
+    { label:'long',  say:'oooh, moon',  emoji:'🌕', word:'moon' },
+    { label:'short', say:'look, book',  emoji:'📚', word:'book' },
+  ]},
+  { letters:'EE', sounds:[
+    { label:'ee',  say:'eee, bee',      emoji:'🐝', word:'bee'  },
+  ]},
+  { letters:'EA', sounds:[
+    { label:'ee',  say:'eee, sea',      emoji:'🌊', word:'sea'   },
+    { label:'eh',  say:'eh, head',      emoji:'💆', word:'head'  },
+    { label:'ay',  say:'ay, steak',     emoji:'🥩', word:'steak' },
+  ]},
+  { letters:'AI', sounds:[
+    { label:'ay',  say:'ay, rain',      emoji:'🌧️', word:'rain' },
+  ]},
+  { letters:'AY', sounds:[
+    { label:'ay',  say:'ay, day',       emoji:'🌞', word:'day'  },
+  ]},
+  { letters:'OA', sounds:[
+    { label:'oh',  say:'oh, boat',      emoji:'⛵', word:'boat' },
+  ]},
+  { letters:'OI', sounds:[
+    { label:'oy',  say:'oy, coin',      emoji:'🪙', word:'coin' },
+  ]},
+  { letters:'OY', sounds:[
+    { label:'oy',  say:'oy, boy',       emoji:'👦', word:'boy'  },
+  ]},
+  { letters:'OU', sounds:[
+    { label:'ow',  say:'ow, out',       emoji:'🚪', word:'out'  },
+    { label:'oh',  say:'oh, soul',      emoji:'🎵', word:'soul' },
+    { label:'oo',  say:'oooh, you',     emoji:'👉', word:'you'  },
+  ]},
+  { letters:'OW', sounds:[
+    { label:'ow',  say:'ow, cow',       emoji:'🐄', word:'cow' },
+    { label:'oh',  say:'oh, low',       emoji:'🔽', word:'low' },
+  ]},
+  { letters:'AU', sounds:[
+    { label:'aw',  say:'aw, autumn',    emoji:'🍂', word:'autumn' },
+  ]},
+  { letters:'AW', sounds:[
+    { label:'aw',  say:'aw, paw',       emoji:'🐾', word:'paw'  },
+  ]},
+  { letters:'IE', sounds:[
+    { label:'ee',  say:'eee, field',    emoji:'🌾', word:'field' },
+    { label:'eye', say:'eye, pie',      emoji:'🥧', word:'pie'   },
+  ]},
+  { letters:'UE', sounds:[
+    { label:'you', say:'you, cue',      emoji:'🎱', word:'cue'  },
+    { label:'oo',  say:'oooh, blue',    emoji:'💙', word:'blue' },
+  ]},
+  { letters:'EW', sounds:[
+    { label:'you', say:'you, few',      emoji:'✌️', word:'few'  },
+    { label:'oo',  say:'oooh, flew',    emoji:'✈️', word:'flew' },
+  ]},
+
+  /* ── R-controlled vowels ── */
+  { letters:'AR', sounds:[
+    { label:'ar',  say:'ar, car',       emoji:'🚗', word:'car'  },
+  ]},
+  { letters:'OR', sounds:[
+    { label:'or',  say:'or, fork',      emoji:'🍴', word:'fork' },
+  ]},
+  { letters:'ER', sounds:[
+    { label:'er',  say:'er, her',       emoji:'👩', word:'her'  },
+  ]},
+  { letters:'IR', sounds:[
+    { label:'er',  say:'er, bird',      emoji:'🐦', word:'bird' },
+  ]},
+  { letters:'UR', sounds:[
+    { label:'er',  say:'er, fur',       emoji:'🦊', word:'fur'  },
+  ]},
+];
+
+/* ─────────────────────────────────────────────────
+   SPEECH
+───────────────────────────────────────────────── */
+let voices = [];
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+}
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speak(text) {
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang  = 'en-US';
+  utt.rate  = 0.82;
+  utt.pitch = 1.12;
+  // prefer a local US English voice if available
+  const preferred = voices.find(v => v.lang.startsWith('en-US') && v.localService)
+                 || voices.find(v => v.lang.startsWith('en'));
+  if (preferred) utt.voice = preferred;
+  speechSynthesis.speak(utt);
+}
+
+/* ─────────────────────────────────────────────────
+   CARD BUILDER
+───────────────────────────────────────────────── */
+const NUM_THEMES = 10;
+const activeIdx  = {};   // key → currently selected sound index
+
+function themeClass(i) { return 't' + (i % NUM_THEMES); }
+
+function triggerPop(el) {
+  el.classList.remove('pop');
+  void el.offsetWidth;   // force reflow
+  el.classList.add('pop');
+}
+
+function refreshDisplay(card, sounds, key) {
+  const idx  = activeIdx[key];
+  const s    = sounds[idx];
+  card.querySelector('.card-emoji').textContent = s.emoji;
+  card.querySelector('.card-word').textContent  = s.word;
+  card.querySelectorAll('.sound-tab').forEach((tab, i) => {
+    tab.classList.toggle('selected', i === idx);
+  });
+}
+
+function buildCard(key, upper, lower, sounds, themeIdx, isCombo) {
+  activeIdx[key] = 0;
+
+  const card = document.createElement('div');
+  card.className = `card ${themeClass(themeIdx)}${isCombo ? ' card-combo' : ''}`;
+
+  const tabsHtml = sounds.length > 1
+    ? `<div class="sound-tabs">${sounds.map((s, i) =>
+        `<button class="sound-tab${i === 0 ? ' selected' : ''}" data-i="${i}">${s.label || '▶'}</button>`
+      ).join('')}</div>`
+    : '';
+
+  card.innerHTML = `
+    <span class="speaker-icon">🔊</span>
+    <div class="letter-upper">${upper}</div>
+    <div class="letter-lower">${lower}</div>
+    <span class="card-emoji">${sounds[0].emoji}</span>
+    <div class="card-word">${sounds[0].word}</div>
+    ${tabsHtml}
+  `;
+
+  // Click card body → play active sound
+  card.addEventListener('click', e => {
+    if (e.target.classList.contains('sound-tab')) return;
+    speak(sounds[activeIdx[key]].say);
+    triggerPop(card);
+  });
+
+  // Click tab → switch active sound + play
+  card.querySelectorAll('.sound-tab').forEach((tab, i) => {
+    tab.addEventListener('click', e => {
+      e.stopPropagation();
+      activeIdx[key] = i;
+      refreshDisplay(card, sounds, key);
+      speak(sounds[i].say);
+      triggerPop(card);
+    });
+  });
+
+  return card;
+}
+
+/* ─────────────────────────────────────────────────
+   RENDER
+───────────────────────────────────────────────── */
+const alphaGrid = document.getElementById('alpha-grid');
+alphabetData.forEach((d, i) => {
+  alphaGrid.appendChild(buildCard(
+    `a-${d.letter}`, d.letter, d.letter.toLowerCase(),
+    d.sounds, i, false
+  ));
+});
+
+const comboGrid = document.getElementById('combo-grid');
+comboData.forEach((d, i) => {
+  comboGrid.appendChild(buildCard(
+    `c-${d.letters}`, d.letters, d.letters.toLowerCase(),
+    d.sounds, i + 4, true
+  ));
+});
+</script>
+</body>
+</html>
